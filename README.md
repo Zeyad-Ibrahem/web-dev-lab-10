@@ -38,7 +38,7 @@ Compose gives the backend `mongodb://mongo:27017/cse343_lab10` and stores databa
 
 Connect this GitHub repository as a backend service. Railway detects the root Dockerfile. Add a Railway MongoDB service, then set the backend variable `MONGO_URI` to `${{MongoDB.MONGO_URL}}`, using the actual MongoDB service name. Railway supplies `PORT`. Generate a public domain for the backend, then enable **Wait for CI** in the backend service settings so a failing GitHub Actions run blocks its deployment.
 
-The GitHub Actions workflow runs `npm ci`, `npm test`, and `docker build` on each push and pull request to `main`. The health test checks `GET /api/health` returns HTTP 200 and `{ "status": "ok" }`.
+The GitHub Actions workflow runs `npm ci`, `npm test`, `docker build`, and a Docker Compose API/MongoDB smoke test on each push and pull request to `main`. The health test checks `GET /api/health` returns HTTP 200 and `{ "status": "ok" }`.
 
 ## API
 

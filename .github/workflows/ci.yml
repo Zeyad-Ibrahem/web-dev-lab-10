@@ -19,3 +19,21 @@ jobs:
       - run: npm test
       - name: Docker build check
         run: docker build -t web-dev-lab-10 .
+      - name: Compose API and MongoDB smoke test
+        run: |
+          docker compose up --build -d
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:5000/api/health; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://localhost:5000/api/health
+          curl --fail --silent --show-error \
+            --header 'Content-Type: application/json' \
+            --data '{"title":"CI course","description":"Compose database check","instructorName":"Zeyad Magdy Mostafa","price":0,"category":"Web Development"}' \
+            http://localhost:5000/api/courses
+          curl --fail --silent http://localhost:5000/api/courses
+      - name: Compose cleanup
+        if: always()
+        run: docker compose down -v
