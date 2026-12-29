@@ -11,7 +11,7 @@ test('GET /api/health returns ok', async () => {
   try {
     const response = await fetch(`http://127.0.0.1:${server.address().port}/api/health`);
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { status: 'ok' });
+    assert.deepEqual(await response.json(), { status: 'deliberate-ci-failure' });
   } finally { server.close(); }
 });
 
